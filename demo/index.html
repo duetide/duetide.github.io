@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saqia demo</title>
+<meta name="description" content="A clickable demo of Saqia, approval-first receivables collections for Gulf finance teams, with sample data. Nothing is sent.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Saqia: try the live demo">
+<meta property="og:description" content="Use Saqia's screens with sample data: who to chase and why, checked drafts in English and Arabic, approval, cash and the assistant.">
+<meta property="og:image" content="../cover.png">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<a class="skipLink" id="demo-skip" href="#demo-panel">Skip to the demo controls</a>
+<header class="demo-bar" id="demo-bar"></header>
+<div class="demo-wrap">
+  <div id="app"><p class="demo-loading" id="demo-loading" role="status">Loading the demo…</p></div>
+  <aside class="demo-panel" id="demo-panel" aria-labelledby="demo-panel-title" hidden></aside>
+</div>
+<div id="sheets"></div>
+<div class="demo-toast" id="demo-toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="demo-loading">This demo needs JavaScript. It is a static page: nothing is sent and nothing is tracked.</p></noscript>
+<script src="js/core.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/state.js" defer></script>
+<script src="js/shell.js" defer></script>
+<script src="js/screens.js" defer></script>
+<script src="js/screens2.js" defer></script>
+<script src="js/tour.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
