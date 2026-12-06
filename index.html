@@ -4,28 +4,38 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Saqia: receivables and cash for Gulf finance teams</title>
 <meta name="description" content="Know who will pay late and when cash may run short. Every reminder is approved by you before it's sent.">
-<meta property="og:title" content="Saqia"><meta property="og:description" content="Receivables and cash forecasting for Gulf finance teams."><meta property="og:image" content="cover.png">
-<link rel="icon" href="logo.png">
+<meta property="og:title" content="Saqia"><meta property="og:description" content="Receivables and cash forecasting for Gulf finance teams."><meta property="og:image" content="og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1716" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="saqia-mark.svg" type="image/svg+xml"><link rel="icon" href="logo.png" type="image/png" sizes="512x512">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#0b1220;--panel:#121b2f;--ink:#e8edf7;--muted:#9aa7bd;--accent:#3b82f6;--line:#22304d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+/* Saqia brand tokens (docs/brand/usage.md): teal and gold on warm paper, pill buttons, one flat accent. */
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light;--bg:#f6f2ea;--panel:#ffffff;--ink:#102a2a;--muted:#4a5e5c;--accent:#0f6e6e;--accent-hover:#0b5656;--on-accent:#ffffff;--accent-soft:#e3f0ee;--gold:#c9952b;--gold-ink:#7f5c11;--focus:#a87b1e;--line:#e4ded2;--ease:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1716;--panel:#12211f;--ink:#e8f0ee;--muted:#9db3af;--accent:#3fb8ae;--accent-hover:#5ccbc1;--on-accent:#0b1716;--accent-soft:#14302d;--gold:#e0b04a;--gold-ink:#e0b04a;--focus:#e0b04a;--line:#22352f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;gap:12px;padding:22px 0}header img{width:36px;height:36px;border-radius:8px}header b{font-size:20px}
-.hero{padding:48px 0 32px}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+header{display:flex;align-items:center;gap:12px;padding:22px 0}header img{width:36px;height:36px;display:block}header b{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.hero{background:var(--accent-soft);border-radius:20px;padding:48px clamp(20px,4vw,48px) 36px;margin-top:8px}.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.1;margin:0 0 16px;letter-spacing:-.025em;max-width:20ch;text-wrap:balance}
 .hero p{color:var(--muted);font-size:19px;max-width:680px;margin:0 0 28px}
-.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600}
-.btn.demo{background:transparent;color:var(--ink);border:1px solid var(--accent);margin:0 0 0 10px}.btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700;font-size:16px;border:1px solid transparent;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:var(--accent-hover)}.btn:active{transform:scale(.98)}
+.btn.demo{background:var(--panel);color:var(--ink);border-color:var(--ink);margin:0 0 0 10px}.btn.demo:hover{background:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ctas .btn.demo{margin:0}.cta .ctas{justify-content:center}.note{font-size:14px;color:var(--muted);margin:10px 0 0}
 video{width:100%;border-radius:14px;border:1px solid var(--line);margin:28px 0 8px;background:#000}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:40px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
-.cta{text-align:center;padding:48px 0 64px}.cta h2{margin:0 0 10px}.cta p{color:var(--muted);margin:0 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}.card h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}.card p{margin:0;color:var(--muted);font-size:15px}
+.cta{text-align:center;padding:48px 0 64px}.cta h2{margin:0 0 10px;font-weight:800;letter-spacing:-.02em}.cta p{color:var(--muted);margin:0 0 22px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0 40px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><img src="logo.png" alt=""><b>Saqia</b></header>
+<header><picture><source srcset="saqia-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="saqia-mark.svg" alt="" width="36" height="36"></picture><b>Saqia</b></header>
 <section class="hero">
 <h1>Know who will pay late, before cash runs short.</h1>
 <p>Saqia reads your aging report, shows which customers are likely to pay late and when cash may run short, and drafts reminders in your customer's language. Nothing is sent until you approve it.</p>

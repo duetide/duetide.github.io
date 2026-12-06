@@ -119,14 +119,14 @@
     const t = SQ.t("shell");
     const path = SQ.route().path;
     const me = SQ.me();
-    const brand = () => h("a.sh-brand", { href: "#/" }, h("span.sh-brandMark", { "aria-hidden": "true" }, "س"), h("span", "Saqia"));
+    const brand = () => h("a.sh-brand", { href: "#/" }, SQ.brandMark(30, "sh-brandMark"), h("span", "Saqia"));
     const navList = h("ul.sh-navList", NAV.map(([href, name]) =>
       h("li", h("a.sh-navItem", { href: "#" + href, "aria-current": isActive(path, href) ? "page" : undefined, "data-tour": "nav-" + name }, icon(name), h("span.sh-navLabel", t("nav." + name))))));
     const sidebar = h("aside.sh-sidebar", { "aria-label": t("sidebarLabel") },
       h("div.sh-sidebarInner", brand(), h("div.sh-orgName", { title: me.org.name }, me.org.name), h("nav", { "aria-label": t("primaryNav") }, navList),
         h("div.sh-sidebarFoot", LanguageSelector(false), UserMenu(false))));
     const top = h("header.sh-topbar",
-      h("a.sh-brand", { href: "#/" }, h("span.sh-brandMark", { "aria-hidden": "true" }, "س"), h("span", me.org.name)),
+      h("a.sh-brand", { href: "#/" }, SQ.brandMark(30, "sh-brandMark"), h("span", me.org.name)),
       h("div.sh-topActions", LanguageSelector(true), UserMenu(true)));
     const tabbar = h("nav.sh-tabbar", { "aria-label": t("primaryNav") }, NAV.filter((n) => n[2]).map(([href, name]) =>
       h("a.sh-tab", { href: "#" + href, "aria-current": isActive(path, href) ? "page" : undefined, "data-tour": "tab-" + name }, icon(name), h("span", t("nav." + name)))));

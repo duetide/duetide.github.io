@@ -51,16 +51,8 @@ body {
   background: var(--neutral-fill);
 }
 .demo-mark {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--font-arabic);
-  font-size: 16px;
-  font-weight: var(--weight-bold);
+  /* The Saqia mark (SQ.brandMark) draws its own square. */
+  flex-shrink: 0;
 }
 .demo-badge {
   display: inline-flex;
@@ -229,7 +221,7 @@ body {
 .demo-seg button[aria-checked="true"] {
   background: var(--surface);
   font-weight: var(--weight-semibold);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-control);
 }
 .demo-h3 {
   font-size: var(--text-subhead);
@@ -310,7 +302,7 @@ body {
   pointer-events: none;
   border-radius: 14px;
   outline: 3px solid var(--accent);
-  box-shadow: 0 0 0 6px var(--accent-fill), 0 0 0 9999px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 6px var(--accent-fill), 0 0 0 9999px rgba(11, 23, 22, 0.12);
   transition: top var(--duration) var(--ease), left var(--duration) var(--ease), width var(--duration) var(--ease), height var(--duration) var(--ease);
 }
 .demo-coach {

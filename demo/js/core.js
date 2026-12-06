@@ -423,6 +423,22 @@
     });
   }
   SQ.h = h;
+  // The Saqia mark (frontend/src/components/BrandMark.tsx): colours from the --mark-* tokens.
+  SQ.brandMark = (size, cls) => {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 64 64");
+    s.setAttribute("width", String(size));
+    s.setAttribute("height", String(size));
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("focusable", "false");
+    if (cls) s.setAttribute("class", cls);
+    s.style.flexShrink = "0";
+    s.style.display = "block";
+    s.innerHTML = '<rect width="64" height="64" rx="16" style="fill:var(--mark-bg)"/>' +
+      '<path d="M42 20.5c-2.6-2.4-6.1-3.5-10-3.5-6.1 0-10.5 3.2-10.5 8 0 9.6 21 5.6 21 15.5 0 4.9-4.6 8.5-11 8.5-4.3 0-8.1-1.5-10.8-4.3" fill="none" stroke-width="5.2" stroke-linecap="round" style="stroke:var(--mark-fg)"/>' +
+      '<circle cx="45.5" cy="45" r="5.6" style="fill:var(--mark-ring)"/><circle cx="45.5" cy="45" r="3.6" style="fill:var(--mark-drop)"/>';
+    return s;
+  };
   SQ.frag = (...kids) => {
     const f = document.createDocumentFragment();
     append(f, kids);
