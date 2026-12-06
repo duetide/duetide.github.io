@@ -95,7 +95,7 @@
       text ? Answer(text, done ? check : null) : SQ.Spinner(t("chat.thinking")),
       done && check && check.sources.length ? h("details.as-side", { open: true, "data-tour": "assistant-sources" }, h("summary", t("sources.title", { count: check.sources.length })),
         h("ul.as-list", check.sources.map((src) => h("li.as-item", h("span.as-itemMain", { style: { cursor: "default" } }, h("span.as-itemName", src.kind === "ledger" ? t("sources.ledger", { brand: "Saqia" }) : src.label)))))) : null,
-      done ? h("span.as-itemSub", t("meta.line", { model: content.model, seconds: F.number(content.seconds), steps: content.steps })) : null);
+      done ? h("span.as-itemSub", t("meta.line", { seconds: F.number(content.seconds), steps: content.steps })) : null);
   }
   SQ.playAnswer = () => {
     const ui = S().ui;
