@@ -1,4 +1,4 @@
-/* Saqia interactive demo: Today, Runs, the run review (ActionCard, edit and skip sheets),
+/* Duetide interactive demo: Today, Runs, the run review (ActionCard, edit and skip sheets),
  * Customers and a customer's page. Each follows the real page in frontend/src/app/(app). */
 (function () {
   "use strict";
@@ -116,7 +116,7 @@
     const promises = D().outcomes["30d"].promises_due || [];
     const promiseCard = SQ.Section({ title: t("promises.title") }, promises.length
       ? SQ.List(t("promises.title"), promises.map((p) => SQ.Row({ href: "/customers/" + p.customer_id, title: h("span", { dir: "auto" }, p.customer_name), sub: t("promises.sub", { invoice: p.invoice_number, date: F.date(p.promised_date, { weekday: true }) }), trail: p.amount ? F.money(p.amount, p.currency) : t("promises.full") })))
-      : SQ.Card(null, SQ.Empty({ title: t("promises.emptyTitle"), body: t("promises.emptyBody", { brand: "Saqia" }), action: SQ.ButtonLink({ href: "/customers" }, t("promises.openCustomers")) })));
+      : SQ.Card(null, SQ.Empty({ title: t("promises.emptyTitle"), body: t("promises.emptyBody", { brand: "Duetide" }), action: SQ.ButtonLink({ href: "/customers" }, t("promises.openCustomers")) })));
     const open = S().replies.filter((r) => r.status === "open");
     const repliesCard = SQ.Section({ title: t("replies.title"), action: h("a", { href: "#/replies" }, t("replies.openInbox")) }, SQ.Card(null,
       h("div.rk-stack", { "data-tour": "today-replies" },
@@ -142,7 +142,7 @@
       ? h("div.rk-stack", { "data-tour": "credit-alerts" }, h("ul.rk-alertList", alerts.items.slice(0, 3).map((a) =>
         h("li", h("span.ui-inline", h("a.rk-alertName", { href: "#/customers/" + a.customer_id }, h("bdi", a.customer_name)), h("span.rk-fine", t("credit.open", { amount: F.money(a.open_amount, a.currency, { cents: false }) }))),
           h("span.rk-fineStrong", rt("alert.pause")), (a.reason_items || []).map((x) => h("span.rk-fine", reasonText(x))))),
-        alerts.items.length > 3 ? h("li.rk-fine", t("credit.more", { count: alerts.items.length - 3 })) : null), h("p.rk-fine", rt("alert.note", { brand: "Saqia" })))
+        alerts.items.length > 3 ? h("li.rk-fine", t("credit.more", { count: alerts.items.length - 3 })) : null), h("p.rk-fine", rt("alert.note", { brand: "Duetide" })))
       : SQ.Empty({ title: t("credit.emptyTitle"), body: t("credit.emptyBody") })));
     const st = SQ.runStatus(run.status);
     const s = run.summary;
@@ -290,7 +290,7 @@
     sheet = SQ.openSheet({
       id: "edit", wide: true,
       title: SQ.rich(t("edit.title", { name: SQ.slot("name") }), { name: h("bdi", { dir: "auto" }, a.customer_name) }),
-      body: h("div.ui-formStack", SQ.Notice({}, t("edit.notice", { brand: "Saqia" })), err, a.payload.channel === "email" ? SQ.Field(t("edit.subject"), subject) : null, SQ.Field(t("edit.message"), body)),
+      body: h("div.ui-formStack", SQ.Notice({}, t("edit.notice", { brand: "Duetide" })), err, a.payload.channel === "email" ? SQ.Field(t("edit.subject"), subject) : null, SQ.Field(t("edit.message"), body)),
       footer: [SQ.Button({ onClick: () => sheet.close() }, tc("action.cancel")), SQ.Button({ variant: "primary", onClick: save, attrs: { "data-tour": "edit-save" } }, t("edit.save"))],
     });
     sheet.save = save;
@@ -330,7 +330,7 @@
     sheet = SQ.openSheet({
       id: "skip",
       title: acts.length === 1 ? SQ.rich(t("skip.titleOne", { name: SQ.slot("name") }), { name: h("bdi", { dir: "auto" }, acts[0].customer_name) }) : t("skip.titleMany", { count: acts.length }),
-      body: h("div.ui-formStack", h("p.ui-muted", t("skip.body", { brand: "Saqia" })), err, h("div.ui-field", h("span.ui-fieldLabel", t("skip.reason")), segWrap), SQ.Field(t("skip.note"), note)),
+      body: h("div.ui-formStack", h("p.ui-muted", t("skip.body", { brand: "Duetide" })), err, h("div.ui-field", h("span.ui-fieldLabel", t("skip.reason")), segWrap), SQ.Field(t("skip.note"), note)),
       footer: [SQ.Button({ onClick: () => sheet.close() }, tc("action.cancel")), SQ.Button({ variant: "destructive", onClick: submit, attrs: { "data-tour": "skip-confirm" } }, t("skip.dontSend"))],
     });
     sheet.note = note;
@@ -569,7 +569,7 @@
             SQ.Badge({ tone: cl.source === "owner" ? "accent" : "neutral", glyph: cl.source === "owner" ? "◆" : "○" }, cl.source === "owner" ? rt("limit.badgeOwner") : cl.source === "recommended" ? rt("limit.badgeRecommended") : rt("limit.badgeNone"))),
           cl.in_force !== null && u !== null ? h("div.rk-stack", { style: { gap: "6px" } }, SQ.Progress({ value: Math.min(u, 1), max: 1, label: rt("limit.usedLabel"), tone: u > 1 ? "err" : u > 0.8 ? "warn" : undefined }),
             h("p.rk-fine", SQ.rich(rt(u > 1 ? "limit.usageOver" : "limit.usage", { open: F.money(risk.open_amount, cur, { cents: false }), limit: F.money(cl.in_force, cur, { cents: false }), pct: SQ.slot("pct") }), { pct: h("strong", F.percent(u)) }))) : null,
-          risk.alert ? SQ.Notice({ tone: "warn", glyph: "!" }, h("strong", rt("alert.pause")), h("ul.rk-reasons", (risk.alert.reason_items || []).map((x) => h("li", x.kind === "over_limit" ? rt(x.limit_source === "owner" ? "alert.overLimitOwner" : "alert.overLimitRecommended", { open: F.money(x.open, x.currency, { cents: true }), limit: F.money(x.limit, x.currency, { cents: true }) }) : ""))), h("span.rk-fine", rt("alert.note", { brand: "Saqia" }))) : null,
+          risk.alert ? SQ.Notice({ tone: "warn", glyph: "!" }, h("strong", rt("alert.pause")), h("ul.rk-reasons", (risk.alert.reason_items || []).map((x) => h("li", x.kind === "over_limit" ? rt(x.limit_source === "owner" ? "alert.overLimitOwner" : "alert.overLimitRecommended", { open: F.money(x.open, x.currency, { cents: true }), limit: F.money(x.limit, x.currency, { cents: true }) }) : ""))), h("span.rk-fine", rt("alert.note", { brand: "Duetide" }))) : null,
           h("div.rk-recommend", h("p.rk-fineStrong", rec.amount !== null ? rt("limit.recommended", { amount: F.money(rec.amount, rec.currency || cur, { cents: false }) }) : rt("limit.recommendedNone")), h("p.rk-fine", { dir: "auto" }, rec.reasoning)),
           h("p.rk-fine", rt("limit.advice")))))),
       SQ.Section({ title: t("section.invoices") }, SQ.Card({ tight: true, attrs: { "data-tour": "customer-invoices" } }, h("div.ui-tableWrap", h("table.ui-table", h("caption.srOnly", t("section.invoices")),
@@ -581,7 +581,7 @@
             h("td", h("div.ui-inline", { style: { gap: "4px" } }, inv.days_overdue > 0 ? SQ.Badge({ tone: "warn", glyph: "!" }, t("invoices.overdue")) : SQ.Badge({}, t("invoices.open")), prm ? SQ.Badge({ tone: "accent" }, t("invoices.promised", { date: F.date(prm.promised_date) })) : null)));
         })))))),
       h("div.ui-grid2",
-        SQ.Section({ title: t("section.history") }, !hist.length ? SQ.Card(null, SQ.Empty({ title: t("history.empty.title"), body: t("history.empty.body", { brand: "Saqia" }) }))
+        SQ.Section({ title: t("section.history") }, !hist.length ? SQ.Card(null, SQ.Empty({ title: t("history.empty.title"), body: t("history.empty.body", { brand: "Duetide" }) }))
           : SQ.List(t("section.history"), hist.map((a) => {
             const st = SQ.actionStatus(a.status);
             return SQ.Row({ href: "/runs/" + a.run_id, title: t("history.item", { stage: a.payload.stage_label, channel: t("channel.email") }), sub: F.dateTime((a.receipt && a.receipt.at) || a.approved_at || a.payload.planned_send_at, tz()), trail: SQ.Badge({ tone: st.tone, glyph: st.glyph }, st.label) });

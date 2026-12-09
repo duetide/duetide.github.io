@@ -51,7 +51,7 @@ body {
   background: var(--neutral-fill);
 }
 .demo-mark {
-  /* The Saqia mark (SQ.brandMark) draws its own square. */
+  /* The Duetide mark (SQ.brandMark) draws its own square. */
   flex-shrink: 0;
 }
 .demo-badge {

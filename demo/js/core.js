@@ -1,7 +1,7 @@
-/* Saqia interactive demo: core.
+/* Duetide interactive demo: core.
  *
- * A static re-creation of Saqia's web app for the public website. The screens read
- * frozen responses that Saqia's real API produced on public sample data
+ * A static re-creation of Duetide's web app for the public website. The screens read
+ * frozen responses that Duetide's real API produced on public sample data
  * (data/demo.json) and the product's own English and Arabic message catalogs
  * (i18n/*.json). Nothing here talks to a server: every action changes state held
  * in memory, and "Reset demo" puts it back.
@@ -423,7 +423,7 @@
     });
   }
   SQ.h = h;
-  // The Saqia mark (frontend/src/components/BrandMark.tsx): colours from the --mark-* tokens.
+  // The Duetide mark (frontend/src/components/BrandMark.tsx): colours from the --mark-* tokens.
   SQ.brandMark = (size, cls) => {
     const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     s.setAttribute("viewBox", "0 0 64 64");
@@ -435,8 +435,9 @@
     s.style.flexShrink = "0";
     s.style.display = "block";
     s.innerHTML = '<rect width="64" height="64" rx="16" style="fill:var(--mark-bg)"/>' +
-      '<path d="M42 20.5c-2.6-2.4-6.1-3.5-10-3.5-6.1 0-10.5 3.2-10.5 8 0 9.6 21 5.6 21 15.5 0 4.9-4.6 8.5-11 8.5-4.3 0-8.1-1.5-10.8-4.3" fill="none" stroke-width="5.2" stroke-linecap="round" style="stroke:var(--mark-fg)"/>' +
-      '<circle cx="45.5" cy="45" r="5.6" style="fill:var(--mark-ring)"/><circle cx="45.5" cy="45" r="3.6" style="fill:var(--mark-drop)"/>';
+      '<path d="M14 38c3-4 6-4 9 0s6 4 9 0 6-4 9 0 6 4 9 0" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--mark-fg)"/>' +
+      '<path d="M14 48c3-4 6-4 9 0s6 4 9 0 6-4 9 0 6 4 9 0" fill="none" stroke-width="5" stroke-linecap="round" opacity=".6" style="stroke:var(--mark-fg)"/>' +
+      '<path d="M32 10.5c-1.2 1.6-6.5 7.9-6.5 12.2a6.5 6.5 0 0 0 13 0c0-4.3-5.3-10.6-6.5-12.2z" stroke-width="2.4" paint-order="stroke" style="fill:var(--mark-drop);stroke:var(--mark-ring)"/>';
     return s;
   };
   SQ.frag = (...kids) => {

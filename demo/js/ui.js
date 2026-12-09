@@ -1,4 +1,4 @@
-/* Saqia interactive demo: the building blocks of the real app's screens
+/* Duetide interactive demo: the building blocks of the real app's screens
  * (frontend/src/components/ui.tsx, labels.ts and components/evidence/*), as DOM functions.
  * Class names are the product's CSS-module classes with a prefix (see app.css). */
 (function () {
@@ -48,7 +48,7 @@
     const specific = !!code && GENERIC.indexOf(code) < 0 && STATUS_ONLY.indexOf(code) < 0 && te.has("code." + code);
     if (SQ.locale === "en") return (body && body.detail) || (specific ? te("code." + code) : te("kind.unknown"));
     if (specific) return te("code." + code);
-    if (status === 403) return te("kind.forbidden", { brand: "Saqia" });
+    if (status === 403) return te("kind.forbidden", { brand: "Duetide" });
     return (body && body.detail) || te("kind.unknown");
   };
 

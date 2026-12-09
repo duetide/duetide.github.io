@@ -1,4 +1,4 @@
-/* Saqia interactive demo: state held in memory, and the actions a visitor can take.
+/* Duetide interactive demo: state held in memory, and the actions a visitor can take.
  *
  * Starting state = the frozen API responses. Every action changes this copy only:
  * nothing is sent, nothing leaves the browser. Where the product's rule is simple and

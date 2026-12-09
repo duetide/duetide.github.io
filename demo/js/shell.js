@@ -1,4 +1,4 @@
-/* Saqia interactive demo: the app shell (components/AppShell.tsx): the sidebar on
+/* Duetide interactive demo: the app shell (components/AppShell.tsx): the sidebar on
  * desktop, the top bar and five-tab bar on phones, the account menu, and the language
  * picker (two of the product's 28 languages are in this demo). */
 (function () {
@@ -119,7 +119,7 @@
     const t = SQ.t("shell");
     const path = SQ.route().path;
     const me = SQ.me();
-    const brand = () => h("a.sh-brand", { href: "#/" }, SQ.brandMark(30, "sh-brandMark"), h("span", "Saqia"));
+    const brand = () => h("a.sh-brand", { href: "#/" }, SQ.brandMark(30, "sh-brandMark"), h("span", "Duetide"));
     const navList = h("ul.sh-navList", NAV.map(([href, name]) =>
       h("li", h("a.sh-navItem", { href: "#" + href, "aria-current": isActive(path, href) ? "page" : undefined, "data-tour": "nav-" + name }, icon(name), h("span.sh-navLabel", t("nav." + name))))));
     const sidebar = h("aside.sh-sidebar", { "aria-label": t("sidebarLabel") },

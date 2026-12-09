@@ -1,4 +1,4 @@
-/* Saqia interactive demo: rendering, routing and start-up. */
+/* Duetide interactive demo: rendering, routing and start-up. */
 (function () {
   "use strict";
   const SQ = window.SQ;
@@ -57,7 +57,7 @@
       page = pageFor(route);
     } catch (e) {
       if (window.console) console.error(e);
-      page = SQ.Page({ title: "Saqia" }, SQ.Notice({ tone: "err" }, String(e && e.message)));
+      page = SQ.Page({ title: "Duetide" }, SQ.Notice({ tone: "err" }, String(e && e.message)));
     }
     app.innerHTML = "";
     app.appendChild(SQ.Shell(page));
@@ -67,7 +67,7 @@
       if (s && open.indexOf(s.textContent) >= 0) d.open = true;
     });
     const title = app.querySelector("[data-page-title]");
-    document.title = (title ? title.textContent + " · " : "") + "Saqia demo";
+    document.title = (title ? title.textContent + " · " : "") + "Duetide demo";
     if (routeChanged) {
       lastPath = route.path + "?" + route.params.toString();
       if (!o.tour) {

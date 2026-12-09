@@ -1,4 +1,4 @@
-/* Saqia interactive demo: Replies, Assistant, Cash, Cheques, Activity, Results and Settings
+/* Duetide interactive demo: Replies, Assistant, Cash, Cheques, Activity, Results and Settings
  * (with the import screen of Settings → Connections). */
 (function () {
   "use strict";
@@ -94,7 +94,7 @@
       done && check ? h("div.as-side", { "data-tour": "assistant-check" }, SQ.EvidenceBlock(check.evidence, { label: t("verify.how") }), h("span.as-itemSub", check.status === "verified" ? t("verify.summaryVerified", { count: check.found }) : t("verify.summaryNone"))) : null,
       text ? Answer(text, done ? check : null) : SQ.Spinner(t("chat.thinking")),
       done && check && check.sources.length ? h("details.as-side", { open: true, "data-tour": "assistant-sources" }, h("summary", t("sources.title", { count: check.sources.length })),
-        h("ul.as-list", check.sources.map((src) => h("li.as-item", h("span.as-itemMain", { style: { cursor: "default" } }, h("span.as-itemName", src.kind === "ledger" ? t("sources.ledger", { brand: "Saqia" }) : src.label)))))) : null,
+        h("ul.as-list", check.sources.map((src) => h("li.as-item", h("span.as-itemMain", { style: { cursor: "default" } }, h("span.as-itemName", src.kind === "ledger" ? t("sources.ledger", { brand: "Duetide" }) : src.label)))))) : null,
       done ? h("span.as-itemSub", t("meta.line", { seconds: F.number(content.seconds), steps: content.steps })) : null);
   }
   SQ.playAnswer = () => {
@@ -136,7 +136,7 @@
         h("button.as-suggestion", { type: "button", "data-tour": k === "suggestion.owesMost" ? "assistant-suggestion" : undefined, onclick: () => {
           if (k !== "suggestion.owesMost") ui.assistantNote = SQ.T("assistantOneAnswer");
           SQ.playAnswer();
-        } }, t(k, { brand: "Saqia" }))))));
+        } }, t(k, { brand: "Duetide" }))))));
     } else {
       messages.appendChild(h("div.as-user", { dir: "auto" }, q));
       messages.appendChild(AnswerCard(ans, ui.assistantProgress === undefined ? 1 : ui.assistantProgress));
@@ -232,7 +232,7 @@
     const cq = D().cheques_due;
     return SQ.Page({ title: t("page.title"), subtitle: t("page.subtitle") },
       h("div.ui-stack", { style: { marginBlockEnd: "24px" } },
-        SQ.Notice({ glyph: "◷" }, h("strong", t("explain.held.title")), h("p", t("explain.held.body", { brand: "Saqia" }))),
+        SQ.Notice({ glyph: "◷" }, h("strong", t("explain.held.title")), h("p", t("explain.held.body", { brand: "Duetide" }))),
         SQ.Notice({ tone: "err", glyph: "!" }, h("strong", t("explain.bounced.title")), h("p", t("explain.bounced.body")))),
       SQ.Section({}, SQ.Card(null, SQ.Empty({ title: t("empty.due.title"), body: SQ.sv(cq.text_en, cq.text_msg) }))));
   };
@@ -242,7 +242,7 @@
     const t = SQ.t("activity");
     const F = SQ.fmt();
     const rows = S().actions.slice().sort((a, b) => (b.payload.priority || 0) - (a.payload.priority || 0));
-    return SQ.Page({ title: t("title"), subtitle: t("subtitle", { brand: "Saqia" }) },
+    return SQ.Page({ title: t("title"), subtitle: t("subtitle", { brand: "Duetide" }) },
       SQ.Section({}, SQ.List(t("listLabel"), rows.map((a) => {
         const st = a.status === "approved" && a.not_before ? { tone: "accent", glyph: "◷", label: SQ.t("actionCard")("status.scheduled", { when: F.dateTime(a.not_before, tz()) }) } : SQ.actionStatus(a.status);
         const detail = a.status === "rejected" ? a.reason : null;
@@ -304,7 +304,7 @@
     const e = risk.expected_loss;
     const q = D().model_quality;
     const buckets = s.overdue_buckets.filter((b) => b.bucket !== "current");
-    return SQ.Page({ title: t("title"), subtitle: t("subtitle", { brand: "Saqia" }), actions: SQ.Segmented({ label: t("period"), value: ui.resultsPeriod, onChange: (v) => {
+    return SQ.Page({ title: t("title"), subtitle: t("subtitle", { brand: "Duetide" }), actions: SQ.Segmented({ label: t("period"), value: ui.resultsPeriod, onChange: (v) => {
       ui.resultsPeriod = v;
       SQ.render({ keepScroll: true });
     }, options: [{ value: "30d", label: t("period30") }, { value: "90d", label: t("period90") }] }) },
@@ -331,7 +331,7 @@
       SQ.Section({ title: t("quality.title") }, SQ.Card(null, h("div.ui-stack", { "data-tour": "model-quality" },
         h("p", { style: { fontSize: "var(--text-headline)", fontWeight: "600" } }, SQ.t("qualityNote")("notEnoughHistory")),
         h("p.ui-muted", SQ.rich(t("quality.inUse", { verdict: SQ.slot("verdict"), count: q.n_invoices, date: F.date(q.created_at) }), { verdict: h("strong", SQ.VERDICT(q.verdict)) })),
-        h("p.ui-small.ui-muted", t("quality.rule", { brand: "Saqia" })), SQ.EvidenceBlock(q.evidence)))));
+        h("p.ui-small.ui-muted", t("quality.rule", { brand: "Duetide" })), SQ.EvidenceBlock(q.evidence)))));
   };
 
   /* ---------------------------------------------------------------- Settings */
